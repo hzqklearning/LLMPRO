@@ -1,0 +1,16 @@
+type: 'ED'                      # (str) The type to generate views. Range in ['ED', 'ND', 'RW'].
+n_layers: 2                     # (int) The number of layers in SGL.
+ssl_tau: 0.2                    # (float) The temperature in softmax.
+reg_weight: 1e-5                # (float) The L2 regularization weight.
+ssl_weight: 0.05                # (float) The hyperparameter to control the strengths of SSL.
+drop_ratio: 0.1                 # (float) The dropout ratio.
+embedding_size: 128             # (int) The embedding size of users and items.
+llm_embedding_size: 768
+emb_selection: llmpro
+
+# LLMPRO autoencoder pre-training options
+ae_epochs: 100                   # (int) pre-training epochs for the autoencoder.
+ae_lr: 1e-3                      # (float) learning rate for autoencoder pre-training.
+ae_weight_decay: 0.0             # (float) Adam weight decay on AE parameters.
+ae_batch_size: 1024             # (int) mini-batch size for autoencoder pre-training.
+ae_tail_power: 0.5              # (float) inverse-degree power for degree-adaptive uniformity.

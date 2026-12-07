@@ -1,0 +1,31 @@
+# Shared settings for the main Amazon / MPNet experiments.
+# Select a backbone with --model and an initialization with --opt.
+embedding_size: 128
+llm_embedding_size: 768
+n_layers: 2
+epochs: 300
+train_batch_size: 256
+learner: adam
+learning_rate: 0.001
+weight_decay: 0.0
+eval_step: 1
+# Full-sort batches count user-item scores; batch multiple users per evaluation.
+eval_batch_size: 16777216
+stopping_step: 20
+valid_metric: NDCG@10
+valid_metric_bigger: True
+eval_args:
+  group_by: user
+  order: RO
+  split: {LS: valid_and_test}
+  mode: full
+repeatable: False
+reproducibility: True
+show_progress: False
+
+# Stage 1: SVD-anchored linear autoencoder. p and lambda_uni are per setting.
+ae_epochs: 100
+ae_lr: 0.001
+ae_batch_size: 1024
+ae_l2_reg: 0.0001
+ae_weight_decay: 0.0

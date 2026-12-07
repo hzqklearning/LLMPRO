@@ -1,0 +1,44 @@
+{
+  "LightGCN": {
+    "amazon-beauty": {
+      "p": 1.0,
+      "lambda_uni": 2.0
+    },
+    "amazon-toys-games": {
+      "p": 1.0,
+      "lambda_uni": 0.5
+    },
+    "amazon-tools-home-improvement": {
+      "p": 1.0,
+      "lambda_uni": 1.0
+    }
+  },
+  "SGL": {
+    "amazon-beauty": {
+      "p": 5.0,
+      "lambda_uni": 1.0
+    },
+    "amazon-toys-games": {
+      "p": 1.0,
+      "lambda_uni": 2.0
+    },
+    "amazon-tools-home-improvement": {
+      "p": 1.0,
+      "lambda_uni": 1.0
+    }
+  },
+  "SGCL": {
+    "amazon-beauty": {
+      "p": 5.0,
+      "lambda_uni": 0.1
+    },
+    "amazon-toys-games": {
+      "p": 5.0,
+      "lambda_uni": 0.5
+    },
+    "amazon-tools-home-improvement": {
+      "p": 0.25,
+      "lambda_uni": 0.05
+    }
+  }
+}
