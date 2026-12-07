@@ -1,8 +1,10 @@
 # LLMPRO: Learning Recommendation-Favorable Projections through Fine-Grained Semantic Mining for Recommendation
 
-PyTorch implementation of our AAAI 2027 paper.
+PyTorch implementation of our AAAI 2027 paper. [Appendix (PDF)](AAAI2027_Appendix.pdf)
 
-LLMPRO learns recommendation-favorable projections with an SVD-anchored linear autoencoder. Our encoder aims to amplify discriminative cues and attenuate dominant shared features. It jointly optimizes semantic reconstruction and degree-adaptive uniformity, then initializes a CF backbone with the projected item embeddings and mean-pooled user embeddings, without changing the downstream architecture or inference cost.
+The appendix provides additional experimental details, supplementary results, and theoretical proofs.
+
+LLMPRO learns recommendation-favorable projections with an SVD-anchored autoencoder to amplify discriminative cues and attenuate dominant shared features. It jointly optimizes semantic reconstruction and degree-adaptive uniformity, then initializes a CF backbone without changing the downstream architecture or extra inference cost.
 
 ## Environment
 
@@ -15,7 +17,7 @@ python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/
 python -m pip install -r requirements.txt
 ```
 
-Run commands from the repository root to import the bundled, modified `recbole/` package. A separate installation of RecBole is unnecessary. The semantic-initialization implementations require CUDA.
+Run commands from the repository root to import the bundled, modified `recbole/` package. A separate installation of RecBole is unnecessary.
 
 Set CPU thread limits before training:
 
@@ -51,11 +53,7 @@ python scripts/prepare_amazon_datasets.py \
 
 The raw directory must contain each category's `.inter` and `.item` files, e.g. `Amazon_Beauty/Amazon_Beauty.inter`. Use `--mpnet-model /path/to/all-mpnet-base-v2` for a local encoder checkpoint.
 
-## Main experiments
-
-`configs/main_experiment.yaml` contains the shared settings: 128-dimensional recommendation embeddings, 2 graph layers, Adam with learning rate 0.001 and batch size 256, up to 300 epochs, and early stopping with patience 20 on validation NDCG@10. Evaluation uses random-order leave-one-out splitting, full-sort ranking, and `repeatable: False` to mask previously observed items. Results use seeds **2020–2024**.
-
-The linear autoencoder uses SVD initialization, 100 pretraining epochs, Adam with learning rate 0.001 and batch size 1024, and item bottleneck regularization of 0.0001. `--ae_tail_power` sets **p**, and `--ae_uniform_weight` sets **lambda_uni**.
+## How to run
 
 The best hyperparameters are provided in [configs/best_hyperparameters.json](configs/best_hyperparameters.json).
 
