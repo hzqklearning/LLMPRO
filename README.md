@@ -1,10 +1,9 @@
 # LLMPRO: Learning Recommendation-Favorable Projections through Fine-Grained Semantic Mining for Recommendation
 
-PyTorch implementation of our AAAI 2027 paper. [Appendix (PDF)](AAAI2027_Appendix.pdf)
+PyTorch implementation of our AAAI 2027 paper. 
 
-The appendix provides additional experimental details, supplementary results, and theoretical proofs.
-
-LLMPRO learns recommendation-favorable projections with an SVD-anchored autoencoder to amplify discriminative cues and attenuate dominant shared features. It jointly optimizes semantic reconstruction and degree-adaptive uniformity, then initializes a CF backbone without changing the downstream architecture or extra inference cost.
+LLMPRO learns recommendation-favorable projections with an SVD-anchored autoencoder to amplify discriminative cues and attenuate dominant shared features. It jointly optimizes semantic reconstruction and degree-adaptive uniformity, then initializes a CF backbone without changing the downstream architecture or extra inference cost.  
+[Appendix](AAAI2027_Appendix.pdf) provides additional experimental details, supplementary results, and theoretical proofs.
 
 ## Environment
 
