@@ -1,4 +1,4 @@
-# LLMPRO: Learning Recommendation-Favorable Projections through Fine-Grained Semantic Mining for Collaborative Filtering
+# LLMPRO: Learning Recommendation-Favorable Projections Through Fine-Grained Semantic Mining for Collaborative Filtering
 
 PyTorch implementation of our AAAI 2027 paper. 
 
